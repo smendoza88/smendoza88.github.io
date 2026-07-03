@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    /* background-image: url("/smendoza88.github.io/lab2/img/portal-landing.svg"); */
+    background-image: url("../img/portal-landing.svg");
+    justify-content: center;
+    background-position: left, top left;
+    background-repeat: no-repeat, no-repeat;
+    background-size: cover;
+    width: 100%;
+    font-family: "Open Sans", sans-serif;
+    font-size: 16px;
+}
+
+h1, h2 {
+    font-family: "Montserrat", sans-serif;
+    color: #f9fcfd;
+    font-weight: 400;
+}
+
+header {
+    text-align: center;
+}
+
+#playerGuess {
+    margin: 0px 10px 10px 0px;
+}
+
+.wrapper {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    max-width: 500px;
+    background-color: #f2f8fa;
+    margin: auto;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.section-a {
+    grid-column: 1 / span 2;
+}
+
+.section-b {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+}
+
+.section-c {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.section-d {
+    grid-column: 2;
+    grid-row: 2;
+}
