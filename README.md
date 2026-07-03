@@ -7,3 +7,7 @@
 ## Homework 1
 
 [Homework 1](https://smendoza88.github.io/hw1/index.html)
+
+## Lab 2
+
+[Lab 2](https://smendoza88.github.io/lab2/index.html)
