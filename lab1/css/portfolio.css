@@ -1,15 +1,14 @@
-    body {
+body {
     background-color: black;
     color: gray;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family: "Open Sans", sans-serif; 
-    font-optical-sizing: auto; 
-    font-weight: 400; 
-    font-style: normal; 
-    font-variation-settings: 
-    "wdth" 100; 
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
 }
 
 header,
@@ -46,7 +45,7 @@ main {
 }
 
 main figure,
-main>div {
+main > div {
     flex: 1;
 }
 
@@ -77,12 +76,14 @@ main img {
     background-repeat: no-repeat, no-repeat;
     background-size: cover;
 }
+
 #content .contact-form-container {
     background-color: rgba(242, 242, 242, 0.8);
     padding: 2em;
     border-radius: 10px;
 }
-#content .contact-form-iframe{
+
+#content .contact-form-iframe {
     width: 640px;
     height: 822px;
     border: 0;
@@ -112,7 +113,7 @@ table {
 td {
     padding-right: 10px;
     font-size: 1.3em;
-    color:#F2F2F2;
+    color: #F2F2F2;
 }
 
 th strong {
@@ -145,7 +146,7 @@ ul {
     }
 
     main figure,
-    main>div {
+    main > div {
         width: 100%;
     }
 
