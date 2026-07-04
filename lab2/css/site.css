@@ -10,7 +10,8 @@ body {
     background-size: cover;
     width: 100%;
     font-family: "Open Sans", sans-serif;
-    font-size: 16px;
+    font-size: 20px;
+    color:rgb(0, 55, 101)
 }
 
 h1, h2 {
@@ -31,17 +32,28 @@ header {
     display: grid;
     gap: 10px;
     grid-template-columns: 1fr 1fr;
-    max-width: 500px;
+    max-width: 650px;
     background-color: #f2f8fa;
     margin: auto;
     padding: 15px;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+    place-items: center;
+}
+.wrapper span{
+    color: #227BA2;
+    font-weight: 600;
+     font-family: "Montserrat", "Open Sans";
 }
 
 .section-a {
     grid-column: 1 / span 2;
+    align-items: center;
 }
+.section-a .feedback-container {
+    text-align: center;
+}
+
 
 .section-b {
     grid-column: 3;
@@ -56,4 +68,18 @@ header {
 .section-d {
     grid-column: 2;
     grid-row: 2;
+}
+button {
+    border: #4a2d7d 2px solid;
+    background: white;
+    color: #4a2d7d;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+button:hover {
+    background: #4a2d7d;
+    color: white;
 }
