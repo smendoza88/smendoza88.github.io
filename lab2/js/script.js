@@ -9,19 +9,8 @@ let remainingGuessesTxt = document.getElementById("remainingGuessesTxt");
 let totalWinsTxt = document.getElementById("totalWinsTxt");
 let totalLossesTxt = document.getElementById("totalLossesTxt");
 
-// // practicing using arrow functions.
+// practicing using arrow functions.
 
-// const checkGuess = () => {
-//     let guess = document.querySelector('#playerGuess').value;
-//     console.log(`Player guess: ${guess}`);
-//     if(guess < 1 || guess > 99){
-//         alert('Guess is out of range!');
-//     }
-// }
-// const incrementAttempts = () => {
-
-//     attempts++;
-// }
 let reminingGuesses = () => {
   return numberOfMaxAttempts - attempts;
 };

@@ -2,7 +2,6 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100dvh;
-    /* background-image: url("/smendoza88.github.io/lab2/img/portal-landing.svg"); */
     background-image: url("../img/portal-landing.svg");
     justify-content: center;
     background-position: left, top left;
@@ -11,10 +10,11 @@ body {
     width: 100%;
     font-family: "Open Sans", sans-serif;
     font-size: 20px;
-    color:rgb(0, 55, 101)
+    color: rgb(0, 55, 101)
 }
 
-h1, h2 {
+h1,
+h2 {
     font-family: "Montserrat", sans-serif;
     color: #f9fcfd;
     font-weight: 400;
@@ -40,20 +40,21 @@ header {
     box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
     place-items: center;
 }
-.wrapper span{
+
+.wrapper span {
     color: #227BA2;
     font-weight: 600;
-     font-family: "Montserrat", "Open Sans";
+    font-family: "Montserrat", "Open Sans";
 }
 
 .section-a {
     grid-column: 1 / span 2;
     align-items: center;
 }
+
 .section-a .feedback-container {
     text-align: center;
 }
-
 
 .section-b {
     grid-column: 3;
@@ -69,6 +70,7 @@ header {
     grid-column: 2;
     grid-row: 2;
 }
+
 button {
     border: #4a2d7d 2px solid;
     background: white;
