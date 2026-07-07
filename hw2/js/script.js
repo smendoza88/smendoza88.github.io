@@ -1,5 +1,7 @@
 document.querySelector("button").addEventListener("click", gradeQuiz);
 displayQ4Choices(); // Display the choices for question 4 on page load
+RandomizeQ5Choices(); // Display the choices for question 5 on page load
+
 
 let score = 0;
 let attempts = localStorage.getItem("total_attempts");
@@ -67,28 +69,123 @@ function gradeQuiz() {
     wrongAnswer(4);
   }
 
+  GradeQuestion5(); // grade question 5
+  GradeQuestion6(); // grade question 6
+  GradeQuestion7(); // grade question 7
+  GradeQuestion8(); // grade question 8
+  GradeQuestion9(); // grade question 9
+  GradeQuestion10(); // grade question 10
 
   document.querySelector("#totalScore").textContent = `Total Score: ${score}`;
   attempts++;
-  document.querySelector("#totalAttempts").textContent = `Total Attempts: ${attempts}`;
+  document.querySelector("#totalAttempts").textContent =
+    `Total Attempts: ${attempts}`;
   localStorage.setItem("total_attempts", attempts);
 
   // set totals score h2 color based on score red < 80 > green.
- totalScoreColor();
-
-
+  totalScoreColor();
 }
 
 let totalScoreColor = () => {
   let totalScoreElement = document.querySelector("#totalScore");
-  let score = parseInt(totalScoreElement.textContent.replace("Total Score: ", ""));
+  let score = parseInt(
+    totalScoreElement.textContent.replace("Total Score: ", ""),
+  );
 
-  totalScoreElement.className = ""; // remove preivous classes set. 
+  totalScoreElement.className = ""; // remove preivous classes set.
 
   if (score < 80) {
     totalScoreElement.className = "text-danger";
   } else {
     totalScoreElement.className = "text-success";
+  }
+};
+
+let GradeQuestion5 = () => {
+  if (
+    document.querySelector("#PlacerCounty").checked &&
+    !document.querySelector("#SacramentoCounty").checked &&
+    !document.querySelector("#ElDoradoCounty").checked &&
+    !document.querySelector("#NevadaCounty").checked
+  ) {
+    rightAnswer(5);
+  } else {
+    wrongAnswer(5);
+  }
+};
+
+let GradeQuestion6 = () => {
+  let q6Response = document.querySelector("#q6").value;
+  if (q6Response === "sr") {
+    rightAnswer(6);
+  } else {
+    wrongAnswer(6);
+  }
+};
+
+let GradeQuestion7 = () => {
+  let q7Response = document.querySelector("#q7").value;
+  if (q7Response === "1848") {
+    rightAnswer(7);
+  } else {
+    wrongAnswer(7);
+  }
+};
+
+let GradeQuestion8 = () => {
+  let q8Response = document.querySelector("#q8").value;
+  if (q8Response.toLowerCase() === "columbia") {
+    rightAnswer(8);
+  } else {
+    wrongAnswer(8);
+  }
+};
+
+let GradeQuestion9 = () => {
+  let q9Response = document.querySelector("#q9").value;
+  if (q9Response === "8") {
+    rightAnswer(9);
+  } else {
+    wrongAnswer(9);
+  }
+};
+
+let GradeQuestion10 = () => {
+  let q10Response = document.querySelector("#q10").value;
+  if (q10Response === "tn") {
+    rightAnswer(10);
+  } else {
+    wrongAnswer(10);
+  }
+};
+
+function RandomizeQ5Choices() {
+  let q5ChoicesArray = [
+    "Sacramento County",
+    "Placer County",
+    "El Dorado County",
+    "Nevada County",
+  ];
+  shuffleArray(q5ChoicesArray);
+
+  let choicesContainer = document.querySelector("#q5Choices");
+  choicesContainer.textContent = "";
+
+  for (let choice of q5ChoicesArray) {
+    let input = document.createElement("input");
+    let cleanedChoice = choice.replace(/\s/g, "");
+    input.type = "radio";
+    input.name = "q5";
+    input.id = cleanedChoice; //Remove the spaces from the choice to create a valid id
+    input.value = choice;
+
+    let label = document.createElement("label");
+    label.htmlFor = cleanedChoice;
+    label.textContent = choice;
+
+    choicesContainer.appendChild(input);
+    choicesContainer.appendChild(label);
+    choicesContainer.appendChild(document.createTextNode(" "));
   }
 };
 
@@ -107,7 +204,7 @@ function rightAnswer(index) {
   feedback.textContent = "Correct!";
   feedback.className = "bg-success text-white";
   setMarkImage(index, "checkmark.png", "Checkmark");
-  score += 20;
+  score += 10;
 }
 
 function wrongAnswer(index) {
