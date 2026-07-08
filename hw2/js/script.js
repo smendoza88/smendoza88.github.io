@@ -95,9 +95,9 @@ let totalScoreColor = () => {
   totalScoreElement.className = ""; // remove preivous classes set.
 
   if (score < 80) {
-    totalScoreElement.className = "text-danger";
+    totalScoreElement.className = "text-danger fs-2";
   } else {
-    totalScoreElement.className = "text-success";
+    totalScoreElement.className = "text-success fs-2";
   }
 };
 
@@ -195,6 +195,7 @@ function setMarkImage(index, imageName, altText) {
 
   let img = document.createElement("img");
   img.src = `img/${imageName}`;
+  img.className = "pb-1";
   img.alt = altText;
   markContainer.appendChild(img);
 }
@@ -202,7 +203,7 @@ function setMarkImage(index, imageName, altText) {
 function rightAnswer(index) {
   let feedback = document.querySelector(`#q${index}Feedback`);
   feedback.textContent = "Correct!";
-  feedback.className = "bg-success text-white";
+  feedback.className = "bg-success text-white mt-3";
   setMarkImage(index, "checkmark.png", "Checkmark");
   score += 10;
 }
@@ -210,7 +211,7 @@ function rightAnswer(index) {
 function wrongAnswer(index) {
   let feedback = document.querySelector(`#q${index}Feedback`);
   feedback.textContent = "Incorrect!";
-  feedback.className = "bg-warning text-white";
+  feedback.className = "bg-warning text-white mt-3";
   setMarkImage(index, "xmark.png", "X mark");
 }
 
@@ -236,10 +237,13 @@ function displayQ4Choices() {
     input.name = "q4";
     input.id = choice;
     input.value = choice;
+    input.classList.add("form-check-input");
 
     let label = document.createElement("label");
     label.htmlFor = choice;
     label.textContent = choice;
+    label.classList.add("form-check-label");
+    label.classList.add("px-2");
 
     choicesContainer.appendChild(input);
     choicesContainer.appendChild(label);

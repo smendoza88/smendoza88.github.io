@@ -22,7 +22,7 @@ Grading Rubic.
 ~~TRadio buttons and checkboxes are accessible (use the "label" tag)~~
 ~~TMultiple choices are displayed in random order (for at least one question)~~
 ~~TThe total score is displayed and calculated properly (100 pts in total)~~
-The Total Times the quiz was taken uses Web Storage
-A congratulatory message is displayed if the score is above 80
+~~The Total Times the quiz was taken uses Web Storage~~
+A congratulatory message is displayed if the score is above 80`
 It uses Bootstrap and has a nice look and feel
 Comment on at least one of your peers using at least 100 words
