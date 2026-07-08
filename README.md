@@ -4,10 +4,14 @@
 
 [Lab 1 Portfolio](https://smendoza88.github.io/lab1/index.html)
 
+## Lab 2
+
+[Lab 2](https://smendoza88.github.io/lab2/index.html)
+
 ## Homework 1
 
 [Homework 1](https://smendoza88.github.io/hw1/index.html)
 
-## Lab 2
+## Homework 2
 
-[Lab 2](https://smendoza88.github.io/lab2/index.html)
+[Homework 2](https://smendoza88.github.io/hw2/index.html)
