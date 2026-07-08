@@ -1,12 +1,29 @@
-main{
+body{
+    font-family: "Open Sans", sans-serif;
+}
+main {
     padding: 20px;
 }
-.background{
-    background: 
-    radial-gradient(ellipse at 80% 20%, rgba(74,44,124,0.55) 0%, transparent 50%),
-    radial-gradient(ellipse at 10% 90%, rgba(21,153,211,0.45) 0%, transparent 55%),
-    linear-gradient(160deg, #0A1F36 0%, #0E2A47 45%, #1B3D6B 100%);
-}
-h1{
+
+h1 {
     color: rgb(233, 230, 238);
 }
+h5{
+     font-family: "Montserrat", sans-serif;
+}
+
+
+.background {
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(74, 44, 124, 0.55) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, rgba(21, 153, 211, 0.45) 0%, transparent 55%),
+        linear-gradient(160deg, #0A1F36 0%, #0E2A47 45%, #1B3D6B 100%);
+}
+
+.radio-button-spacing {
+    padding: 5px;
+    margin: 20px;
+}
+/* .card{
+    background-color: #f6f6f6;
+} */

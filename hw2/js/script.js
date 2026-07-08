@@ -21,6 +21,7 @@ function isFormValid() {
   if (q1Response === "") {
     isValid = false;
     validationFdbk.textContent = "Question 1 was not answered";
+    validationFdbk.className = "bg-danger text-white fs-2 mb-2 p-2 d-flex";
   }
 
   return isValid;
@@ -29,6 +30,7 @@ function isFormValid() {
 function gradeQuiz() {
   console.log("Grading quiz...");
   document.querySelector("#validationFdbk").textContent = "";
+  document.querySelector("#validationFdbk").className = "bg-danger text-white fs-2 d-none";
 
   if (!isFormValid()) {
     return;
@@ -98,6 +100,8 @@ let totalScoreColor = () => {
     totalScoreElement.className = "text-danger fs-2";
   } else {
     totalScoreElement.className = "text-success fs-2";
+    document.querySelector("#validationFdbk").textContent = "Congratulations! You've scored 80 or above!";
+    document.querySelector("#validationFdbk").className = "bg-success text-white fs-2 mb-2 p-2 d-flex";
   }
 };
 
@@ -172,20 +176,25 @@ function RandomizeQ5Choices() {
   choicesContainer.textContent = "";
 
   for (let choice of q5ChoicesArray) {
+    let div = document.createElement("div");
+    div.classList.add("form-check");
     let input = document.createElement("input");
     let cleanedChoice = choice.replace(/\s/g, "");
     input.type = "radio";
     input.name = "q5";
     input.id = cleanedChoice; //Remove the spaces from the choice to create a valid id
     input.value = choice;
+    input.classList.add("form-check-input");
 
     let label = document.createElement("label");
     label.htmlFor = cleanedChoice;
     label.textContent = choice;
+    label.classList.add("form-check-label");
+    label.classList.add("px-1");
 
-    choicesContainer.appendChild(input);
-    choicesContainer.appendChild(label);
-    choicesContainer.appendChild(document.createTextNode(" "));
+    div.appendChild(input);
+    div.appendChild(label);
+    choicesContainer.appendChild(div);
   }
 };
 
@@ -203,7 +212,7 @@ function setMarkImage(index, imageName, altText) {
 function rightAnswer(index) {
   let feedback = document.querySelector(`#q${index}Feedback`);
   feedback.textContent = "Correct!";
-  feedback.className = "bg-success text-white mt-3";
+  feedback.className = "bg-success text-white mt-3 px-2 text-center";
   setMarkImage(index, "checkmark.png", "Checkmark");
   score += 10;
 }
@@ -211,7 +220,7 @@ function rightAnswer(index) {
 function wrongAnswer(index) {
   let feedback = document.querySelector(`#q${index}Feedback`);
   feedback.textContent = "Incorrect!";
-  feedback.className = "bg-warning text-white mt-3";
+  feedback.className = "bg-warning text-white mt-3 px-2 text-center";
   setMarkImage(index, "xmark.png", "X mark");
 }
 
