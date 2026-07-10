@@ -1,0 +1,28 @@
+body{
+    font-family: "Open Sans", sans-serif !important;
+    background-color: #f9fcfd;
+    color: #333;
+    background-image: url('/lab3/img/horizontal-portal-background.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#signupForm, main {
+    background-color: rgb(252, 248, 248);
+    padding: 2rem;
+    border-radius: 0.5rem;
+}
+
+h1,
+h2 {
+    font-family: "Montserrat", sans-serif !important;
+    font-weight: 500;
+}
+
+h1.welcome{
+    color: #003765;
+}
+
+p.welcome{
+    color: #227BA2;
+}
