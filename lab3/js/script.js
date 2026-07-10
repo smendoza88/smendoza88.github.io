@@ -3,9 +3,10 @@ document.querySelector("#zip").addEventListener("change", displayCity);
 document.addEventListener("DOMContentLoaded", loadStates);
 document.querySelector("#username").addEventListener("change", checkUsername);
 document.querySelector("#signupForm").addEventListener("submit", validateForm);
+document.querySelector("#state").addEventListener("change", loadCounties);
 
 // const stateListURL = "https://csumb.space/api/stateListAPI.php";
-//
+// https://csumb.space/api/countyListAPI.php?state=ca    for the counties
 
 async function displayCity() {
   // alert(document.querySelector("#zip").value);
@@ -17,19 +18,23 @@ async function displayCity() {
 
     //the API returns false when the zip code is not found, so we can check for that case before trying to access the city property
     if (data === false) {
-      document.querySelector("#city").textContent = "Zip code not found";
-      document.querySelector("#latitude").textContent = "";
-      document.querySelector("#longitude").textContent = "";
+      document.querySelector("#city").value = "Zip code not found";
+      document.querySelector("#latitude").value = "";
+      document.querySelector("#longitude").value = "";
       return;
     }
 
-    document.querySelector("#city").textContent = data.city;
-    document.querySelector("#latitude").textContent = data.latitude;
-    document.querySelector("#longitude").textContent = data.longitude;
+    document.querySelector("#city").value = data.city;
+    document.querySelector("#latitude").value = data.latitude;
+    document.querySelector("#longitude").value = data.longitude;
+    document.querySelector("#state").value = data.state;
+    loadCounties(data.county);
   } catch (error) {
-    document.querySelector("#city").textContent = "Unable to retrieve city";
-    document.querySelector("#latitude").textContent = "";
-    document.querySelector("#longitude").textContent = "";
+    document.querySelector("#city").value = "Unable to retrieve city";
+    document.querySelector("#latitude").value = "";
+    document.querySelector("#longitude").value = "";
+    document.querySelector("#county").value = "";
+    document.querySelector("#state").value = "";
     console.error(error);
   }
 }
@@ -67,6 +72,58 @@ async function loadStates() {
     stateMenu.appendChild(errorOption);
   }
 }
+
+const isCountySelect = (county) => {
+  return county !== undefined && county !== null && county !== "" && county.type !== "change";
+};
+
+// Load counties into the county dropdown menu
+async function loadCounties(selectedCounty) {
+  let countyMenu = document.querySelector("#county");
+
+  countyMenu.textContent = "";
+
+  let defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "Select One";
+  countyMenu.appendChild(defaultOption);
+
+  if(!isCountySelect(selectedCounty)) {
+    // Not a valid county selection, so we exit the function
+    return;
+  }
+
+  try {
+    let state = document.querySelector("#state").value;
+    let url = `https://csumb.space/api/countyListAPI.php?state=${state}`;
+    let response = await fetch(url);
+    let data = await response.json();
+
+    for (let item of data) {
+      let option = document.createElement("option");
+      option.value = item.county;
+      option.textContent = item.county;
+      countyMenu.appendChild(option);
+    }
+
+    if (isCountySelect(selectedCounty)) {
+      countyMenu.value = selectedCounty;
+    } else {
+      countyMenu.value = "";
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    countyMenu.textContent = "";
+
+    let errorOption = document.createElement("option");
+    errorOption.value = "";
+    errorOption.textContent = "Unable to load counties";
+    countyMenu.appendChild(errorOption);
+  }
+}
+
 // Check if the username is available.
 async function checkUsername() {
   let username = document.querySelector("#username").value;
@@ -129,18 +186,18 @@ async function validateForm(event) {
     passwordError.textContent = "Password must be at least 6 characters";
     passwordError.style.color = "red";
     isValid = false;
+    return false;
   }
 
-  // c
-  if (password !== passwordAgain) {
+  // check if passwords match
+  if (password == passwordAgain) {
+    document.querySelector("#signupForm").submit();
+  } else {
     let passwordError = document.querySelector("#passwordError");
     passwordError.textContent = "Passwords do not match";
     passwordError.style.color = "red";
     isValid = false;
-  }
-
-  if (isValid) {
-    document.querySelector("#signupForm").submit();
+    return false;
   }
 }
 
