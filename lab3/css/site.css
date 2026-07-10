@@ -1,0 +1,11 @@
+body{
+    font-family: "Open Sans", sans-serif;
+    background-color: #f9fcfd;
+    color: #333;
+}
+h1,
+h2 {
+    font-family: "Montserrat", sans-serif;
+    /* color: #f9fcfd; */
+    font-weight: 400;
+}
