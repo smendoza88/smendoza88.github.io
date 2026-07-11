@@ -30,17 +30,21 @@ async function displayCity() {
     let url = `https://csumb.space/api/cityInfoAPI.php?zip=${zipCode}`;
     let response = await fetch(url);
     let data = await response.json();
+    let zipFeedback = document.querySelector("#zipFeedback");
 
     //the API returns false when the zip code is not found, so we can check for that case before trying to access the city property
     if (data === false) {
       document.querySelector("#city").value = "";
       document.querySelector("#latitude").value = "";
       document.querySelector("#longitude").value = "";
-      document.querySelector("#zipFeedback").textContent =
-        "Unable to retrieve city information for the provided zip code";
+      zipFeedback.classList.add("text-red-600");
+      zipFeedback.textContent =
+        "Invalid zip code. Unable to retrieve city information for the provided zip code";
       return;
     }
 
+    zipFeedback.textContent = ""; // Clear any previous feedback
+    zipFeedback.classList.remove("text-red-600");
     document.querySelector("#city").value = data.city;
     document.querySelector("#latitude").value = data.latitude;
     document.querySelector("#longitude").value = data.longitude;
@@ -52,8 +56,8 @@ async function displayCity() {
     document.querySelector("#longitude").value = "";
     document.querySelector("#county").value = "";
     document.querySelector("#state").value = "";
-    document.querySelector("#zipFeedback").textContent =
-      "Unable to retrieve city information for the provided zip code.";
+    zipFeedback.textContent = "Invalid zip code. Unable to retrieve city information for the provided zip code";
+    zipFeedback.classList.add("text-red-600");
     console.error(error);
   }
 }
