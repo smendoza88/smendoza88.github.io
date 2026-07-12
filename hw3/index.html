@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework 3</title>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.css" rel="stylesheet">
+    <link href="css/site.css" rel="stylesheet">
+</head>
+
+<body class="grid">
+    <header>
+        <div class="nav-grid">
+            <div class="logo">Earthquake Map</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="wrapper">
+        <div>
+            <h1>Earthquake Map</h1>
+            <p class="text-center sub-title">Explore recent earthquake activity around the world using the interactive map below.</p>
+            <div class="sub-grid">
+                <div class="input-group">
+                    <span>
+                        <label for="startDate">Start Date:</label>
+                        <input type="date" id="startDate" name="startDate" max="9999-12-31" required>
+                    </span>
+
+                </div>            
+                <div class="input-group">
+                    <span>
+                        <label for="endDate">End Date:</label>
+                        <input type="date" id="endDate" name="endDate" max="9999-12-31" required>
+                    </span>
+                </div>               
+                <input type="button" id="findBtn" value="Find">
+                <p id="dateFeedback" class="date-feedback text-center" hidden></p>
+            </div>
+
+        </div>
+        <div id="map" class=""></div>
+
+    </main>
+</body>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.25.0/mapbox-gl.js"></script>
+<script src="js/script.js"></script>
+
+</html>

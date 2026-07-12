@@ -18,3 +18,7 @@
 ## Homework 2
 
 [Homework 2](https://smendoza88.github.io/hw2/index.html)
+
+## Homework 3
+
+[Homework 3](https://smendoza88.github.io/hw3/index.html)
