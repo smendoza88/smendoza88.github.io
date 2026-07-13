@@ -197,10 +197,13 @@ h2 {
     text-align: center;
 }
 
-p {  
+p{  
     color: #8b8a90;    
 }
-
+.footer-grid a {
+    color: #d1d5db;
+    text-decoration: none;
+}
 
 
 /* Stack on small screens */

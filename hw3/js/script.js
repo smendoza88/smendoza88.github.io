@@ -85,19 +85,6 @@ const mapReady = new Promise((resolve) => {
 
 const getMapData = async (startDate, endDate) => {
   let uri = `${demoDataURI}&starttime=${startDate}&endtime=${endDate}`;
-  // const responseMapData = await fetch(uri);
-  // return await responseMapData.json();
-  // return fetch(uri)
-  //   .then((response) => {
-  //     if (!response.ok) {
-  //       throw new Error(`HTTP error! status: ${response.status}`);
-  //     }
-  //     const data = await response.json();
-  //   })
-  //   .then((data) => data)
-  //   .catch((error) => {
-  //     console.error("Error fetching map data:", error);
-  //   });
       try {
         const response = await fetch(uri);
         const data = await response.json();

@@ -9,6 +9,7 @@
 [Lab 2](https://smendoza88.github.io/lab2/index.html)
 
 ## Lab 3
+
 [Lab 3](https://smendoza88.github.io/lab3/index.html)
 
 ## Homework 1
@@ -22,3 +23,5 @@
 ## Homework 3
 
 [Homework 3](https://smendoza88.github.io/hw3/index.html)
+
+Data provided by [USGS](https://www.usgs.gov/programs/earthquake-hazards)
